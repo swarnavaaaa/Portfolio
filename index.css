@@ -65,6 +65,11 @@ h1, h2, h3, .brand {
     transition: all 0.1s ease;
 }
 
+.brutalist-button:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 8px 8px 0px 0px var(--text-color);
+}
+
 .brutalist-button:active {
     transform: translate(2px, 2px);
     box-shadow: 0px 0px 0px 0px var(--text-color);
