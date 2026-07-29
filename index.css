@@ -218,6 +218,48 @@ section {
     font-size: 0.9rem;
 }
 
+/* Process Section */
+.process-flow {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.process-step.brutalist-card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 2rem;
+}
+
+.step-num {
+    font-family: 'Dela Gothic One', cursive;
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+    line-height: 1;
+}
+
+.process-step h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.process-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+}
+
+.process-arrow i {
+    width: 32px;
+    height: 32px;
+    stroke-width: 3px;
+}
+
 
 /* Projects Section */
 .projects-grid {
@@ -345,7 +387,15 @@ footer {
         max-width: 100%;
     }
 
+    .process-flow {
+        flex-direction: column;
+        gap: 2rem;
+    }
 
+    .process-arrow {
+        transform: rotate(90deg);
+        margin: -0.5rem 0;
+    }
 
     .projects-grid {
         grid-template-columns: 1fr;
