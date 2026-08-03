@@ -223,6 +223,130 @@ section {
     font-size: 0.9rem;
 }
 
+/* Testimonials Section */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    align-items: stretch;
+}
+
+.testimonial-card.brutalist-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem;
+    background: white;
+}
+
+.quote-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border: var(--border-width) solid var(--text-color);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--text-color);
+    margin-bottom: 1.5rem;
+}
+
+.quote-icon i {
+    width: 24px;
+    height: 24px;
+    stroke-width: 3px;
+}
+
+.accent-card .quote-icon {
+    background: var(--accent-color);
+}
+
+.primary-card .quote-icon {
+    background: var(--primary-color);
+}
+
+.secondary-card .quote-icon {
+    background: var(--secondary-color);
+}
+
+.testimonial-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    
+    /* Line clamp to 3 lines by default */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.testimonial-text.expanded {
+    display: block;
+    overflow: visible;
+}
+
+/* Read More Button */
+.read-more-btn {
+    align-self: flex-start;
+    padding: 0.4rem 0.8rem;
+    font-family: 'Dela Gothic One', cursive;
+    font-size: 0.75rem;
+    background: white;
+    border: var(--border-width) solid var(--text-color);
+    box-shadow: 2px 2px 0px 0px var(--text-color);
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    transition: all 0.1s ease;
+}
+
+.read-more-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0px 0px var(--text-color);
+    background: var(--primary-color);
+}
+
+.read-more-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px 0px var(--text-color);
+}
+
+.testimonial-author {
+    border-top: 3px dashed var(--text-color);
+    padding-top: 1.5rem;
+    margin-top: auto;
+}
+
+.author-name {
+    font-family: 'Dela Gothic One', cursive;
+    font-size: 1.25rem;
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+.author-role {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-color);
+    opacity: 0.7;
+    text-transform: uppercase;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    
+    .testimonial-card.brutalist-card {
+        padding: 1.5rem;
+    }
+}
+
 /* Process Section */
 .process-flow {
     display: flex;
