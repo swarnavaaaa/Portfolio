@@ -224,19 +224,66 @@ section {
 }
 
 /* Testimonials Section */
-.testimonials-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+.testimonials-carousel-wrapper {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+    padding: 1rem 0;
+    margin: -1rem 0;
+}
+
+.testimonials-grid.carousel-track {
+    display: flex;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     gap: 3rem;
     align-items: stretch;
 }
 
 .testimonial-card.brutalist-card {
+    flex: 0 0 calc((100% - 3rem) / 2);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 2.5rem;
     background: white;
+}
+
+/* Carousel Controls */
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.carousel-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: var(--primary-color);
+    border: var(--border-width) solid var(--text-color);
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--text-color);
+    cursor: pointer;
+    transition: all 0.1s ease;
+}
+
+.carousel-control:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 7px 7px 0px 0px var(--text-color);
+}
+
+.carousel-control:active {
+    transform: translate(2px, 2px);
+    box-shadow: 0px 0px 0px 0px var(--text-color);
+}
+
+.carousel-control:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--text-color);
 }
 
 .quote-icon {
@@ -275,9 +322,9 @@ section {
     margin-bottom: 1.5rem;
     color: var(--text-color);
     
-    /* Line clamp to 3 lines by default */
+    /* Line clamp to 5 lines by default */
     display: -webkit-box;
-    -webkit-line-clamp: 3;
+    -webkit-line-clamp: 5;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -337,12 +384,12 @@ section {
 }
 
 @media (max-width: 768px) {
-    .testimonials-grid {
-        grid-template-columns: 1fr;
+    .testimonials-grid.carousel-track {
         gap: 2rem;
     }
     
     .testimonial-card.brutalist-card {
+        flex: 0 0 100%;
         padding: 1.5rem;
     }
 }
