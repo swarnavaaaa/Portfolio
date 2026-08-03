@@ -224,6 +224,13 @@ section {
 }
 
 /* Testimonials Section */
+.testimonials-carousel-container {
+    position: relative;
+    width: 100%;
+    padding: 0 70px; /* Space for the 50px buttons + margin */
+    box-sizing: border-box;
+}
+
 .testimonials-carousel-wrapper {
     overflow: hidden;
     width: 100%;
@@ -249,14 +256,9 @@ section {
 }
 
 /* Carousel Controls */
-.carousel-controls {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 3rem;
-}
-
 .carousel-control {
+    position: absolute;
+    top: calc(50% - 25px); /* Centers the 50px high button vertically */
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -267,6 +269,15 @@ section {
     box-shadow: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--text-color);
     cursor: pointer;
     transition: all 0.1s ease;
+    z-index: 10;
+}
+
+.carousel-control.prev-btn {
+    left: 0;
+}
+
+.carousel-control.next-btn {
+    right: 0;
 }
 
 .carousel-control:hover {
@@ -384,6 +395,16 @@ section {
 }
 
 @media (max-width: 768px) {
+    .testimonials-carousel-container {
+        padding: 0 55px; /* Less padding on mobile */
+    }
+
+    .carousel-control {
+        width: 40px;
+        height: 40px;
+        top: calc(50% - 20px); /* Center 40px height button */
+    }
+
     .testimonials-grid.carousel-track {
         gap: 2rem;
     }
